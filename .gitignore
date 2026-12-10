@@ -1,0 +1,13 @@
+# 실행 중 생성되는 것 (도구, 백업, 로그) - 절대 커밋하지 않음
+work/
+builder/.tools/
+builder/.work/
+builder/input/*
+!builder/input/.gitkeep
+builder/output/*
+!builder/output/.gitkeep
+*.img
+*.img.xz
+*.zip
+*.bin
+*.log
