@@ -126,7 +126,7 @@ function Invoke-Backup {
     $lp = Get-LpMetadata -Path $super
     Write-Ok ("백업 완료 → {0}" -f $script:BackupDir)
     Write-Note ("순정 super 구성: " + (($lp.Partitions | ForEach-Object { "$($_.Name) $([Math]::Round($_.Size/1MB))MB" }) -join ', '))
-    Write-Warn2 'backup 폴더는 USB/클라우드에 따로 한 부 더 복사해 두세요. 순정으로 되돌릴 유일한 원본입니다. (공개 금지)'
+    Write-Warn2 'backup 폴더는 USB/클라우드에 따로 한 부 더 복사해 두세요. 순정으로 되돌릴 유일한 원본입니다.'
     Write-Note '기기는 지금 MaskROM 상태입니다. 다음 단계(굽기) 전에 전원을 뽑았다가 Loader 모드로 다시 들어가게 됩니다.'
 }
 

@@ -10,8 +10,6 @@ Every place where following the community guide got stuck (firmware differences,
 > [!WARNING]
 > - **PLF02WH (1.5 gen) only.** Do not use on gen 1 (PLF00WH) or gen 2. Check the model label on the bottom.
 > - You can brick the device or lose data. **Use at your own risk.** The payment-terminal function is gone afterwards.
-> - **Never publish** your backups, the stock firmware or the build output (it contains Google apps).
-
 ## Requirements
 
 | Item | Details |
@@ -37,9 +35,9 @@ The menu text is in Korean; the numbers are: `1` full run, `2` setup, `3` backup
 
 ### Entering Loader mode
 
-1. Unplug USB-C power.
+1. Turn the device off (USB-C power stays connected).
 2. Open the bottom cover and **connect the micro-USB port to the PC**.
-3. **Hold the reset button** while plugging USB-C power back in; release after **5–10 s**. (Do not press the power button.)
+3. **Hold the reset button and press the power button.** Release once the tool reports Loader mode.
 4. Screen stays black = success. Toss logo = failed, start over.
 
 > Devices that received the latest OTA may block this method. They need MaskROM via shorting the `BOOT`–`VCC_1V8` pads and a stock downgrade (see the [SUNMI gallery guide](https://github.com/StudentsView/toss-front-plf02wh-lineageos-guide)). This toolkit assumes Loader mode works.
