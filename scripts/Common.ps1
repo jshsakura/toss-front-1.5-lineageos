@@ -292,9 +292,8 @@ function Wait-RKMode([string]$Mode, [int]$TimeoutSec = 120) {
 function Show-LoaderHowTo {
     Write-Host ''
     Write-Host '  ── Loader 모드 들어가는 법 ──' -ForegroundColor Yellow
-    Write-Note '1. 기기를 끕니다. (켜져 있으면 전원 버튼을 길게 눌러 끄거나 C타입 전원을 뽑았다 다시 꽂기)'
+    Write-Note '1. 기기 전원을 끕니다.'
     Write-Note '2. 하판 뚜껑을 열고 5핀(마이크로 USB) 데이터 케이블을 PC에 연결합니다.'
-    Write-Note '   AMD 메인보드라면 USB 2.0 포트나 USB 허브를 권장합니다 (MaskROM 인식 문제).'
     Write-Note '3. 초기화 버튼을 누른 채로 전원 버튼을 누릅니다.'
     Write-Note '   이 창에 Loader 인식이 뜨면 버튼을 뗍니다. (토스 로고가 뜨면 실패 → 1번부터 다시)'
     Write-Host ''

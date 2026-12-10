@@ -1,6 +1,6 @@
 # RKDevTool v2.96 automation notes
 
-[한국어](rkdevtool-notes.md) | **English**
+🇰🇷 [한국어](rkdevtool-notes.md) | 🇺🇸 **English**
 
 The toolkit drives the RKDevTool v2.96 window with Win32 messages. No mouse coordinates are used, so window position and DPI do not matter.
 Other versions (especially v3.x) have different control IDs and behaviour.

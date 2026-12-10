@@ -98,10 +98,8 @@ function Invoke-Backup {
         $bad = @(Get-RockusbDevices | Where-Object { $_.Status -ne 'OK' })
         Write-Fail 'MaskROM 장치가 PC에 제대로 잡히지 않았습니다.'
         if ($bad.Count) { Write-Note "윈도우 장치 상태: $($bad[0].Status) ($($bad[0].InstanceId))" }
-        Write-Note 'AMD 메인보드의 USB 3.x 포트에서 RK3399 MaskROM 이 "코드 10 / 장치 설명자 요청 실패"로 자주 실패합니다.'
-        Write-Note 'MaskROM 상태에서 케이블만 다시 꽂는 것은 소용없습니다. 아래 순서로 처음부터 다시 하세요:'
-        Write-Note '  1) 5핀 케이블을 USB 2.0 포트 또는 USB 허브로 옮김  2) C타입 전원 뽑기  3) Loader 모드 다시 진입'
-        Request-LoaderMode '5핀 케이블을 USB 2.0 포트/허브에 꽂고 Loader 모드로 다시 들어가 주세요.'
+        Write-Note 'MaskROM 상태에서 케이블만 다시 꽂으면 안 잡힙니다. 전원을 끄고 Loader 모드부터 다시 하세요.'
+        Request-LoaderMode '전원을 끄고 Loader 모드로 다시 들어가 주세요.'
     }
     Write-Ok 'MaskROM 인식'
     Set-RKEdit $script:RK.BootPath $script:LoaderBin

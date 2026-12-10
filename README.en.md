@@ -1,85 +1,165 @@
-# Toss Front 1.5 gen (PLF02WH) → LineageOS 18.1 one-click toolkit
+# Toss Front 1.5 gen (PLF02WH) → LineageOS 18.1
 
-[한국어](README.md) | **English**
+🇰🇷 [한국어](README.md) | 🇺🇸 **English**
 
-A Windows toolkit that installs **LineageOS 18.1 (Android 11) + Pico GApps** on the Toss Front 1.5th-generation payment terminal (SUNMI-made, Rockchip RK3399).
-Run `Start.bat` and one menu takes you through **setup → backup → build → flash → userdata wipe**.
+The procedure that installed **LineageOS 18.1 (Android 11) + Pico GApps** on a Toss Front 1.5th-generation terminal, and a Windows tool that automates exactly that procedure.
 
-Every place where following the community guide got stuck (firmware differences, the 32 MB read limit, MaskROM USB enumeration, RKDevTool's 2 GB failure, …) is handled inside the tool. See [Problems hit and how they are solved](#problems-hit-and-how-they-are-solved).
+- Device: Toss Front 1.5 gen `PLF02WH`, stock firmware **build 424**
+- Result: Toss logo → LineageOS boot animation → setup wizard → working system
 
 > [!WARNING]
-> - **PLF02WH (1.5 gen) only.** Do not use on gen 1 (PLF00WH) or gen 2. Check the model label on the bottom.
-> - You can brick the device or lose data. **Use at your own risk.** The payment-terminal function is gone afterwards.
+> **PLF02WH (1.5 gen) only.** Do not use on gen 1 (PLF00WH) or gen 2. The payment-terminal function is gone afterwards; use at your own risk.
+
 ## Requirements
 
-| Item | Details |
-|---|---|
-| Device | Toss Front 1.5 gen `PLF02WH` |
-| PC | Windows 10/11 64-bit, **20 GB+ free**, internet |
-| Cables | **Micro-USB data cable** (not charge-only), the device's USB-C power |
-| Recommended | **USB 2.0 port or a USB hub** (MaskROM often fails on AMD USB 3 ports) |
+- Toss Front 1.5 gen `PLF02WH` (check the bottom label)
+- Windows 10/11 64-bit PC, 20 GB+ free space
+- Micro-USB **data** cable, the device's USB-C power
 
-Tools (RKDevTool, driver, loader, LineageOS, OpenGApps, …) are downloaded from their **official sources at run time and checked against pinned SHA-256 hashes**. This repository contains no binaries.
+## Files used
 
-## Usage
+**The tool downloads all of these automatically** (SHA-256 checked). Download them yourself only for the manual procedure.
 
-1. Get this repository (`Code` → `Download ZIP`, extract to a **short ASCII path**, e.g. `C:\toss`).
-2. Double-click `Start.bat` → **`[1] Full automatic run`** (`Start.bat 3` runs a single menu item directly).
-3. Only three things are manual:
-   - Click `Install Driver` in the driver installer (first time only)
-   - **Enter Loader mode** (twice: before backup and before flashing)
-   - Type the confirmation words: `YES` (Google apps personal-use terms), `FLASH`, `ERASE`
-4. Unplug/replug power to boot. Toss logo → **LineageOS boot animation** means success.
-
-The menu text is in Korean; the numbers are: `1` full run, `2` setup, `3` backup, `4` build, `5` flash, `6` wipe userdata, `7` restore stock, `0` exit.
-
-### Entering Loader mode
-
-1. Turn the device off (USB-C power stays connected).
-2. Open the bottom cover and **connect the micro-USB port to the PC**.
-3. **Hold the reset button and press the power button.** Release once the tool reports Loader mode.
-4. Screen stays black = success. Toss logo = failed, start over.
-
-> Devices that received the latest OTA may block this method. They need MaskROM via shorting the `BOOT`–`VCC_1V8` pads and a stock downgrade (see the [SUNMI gallery guide](https://github.com/StudentsView/toss-front-plf02wh-lineageos-guide)). This toolkit assumes Loader mode works.
-
-## What each menu item does
-
-| Menu | Action | Writes to device |
+| File | Purpose | Source |
 |---|---|---|
-| `[2] Setup` | Download RKDevTool v2.96, driver and RK3399 loader (hash-checked); switch RKDevTool to English; **disable auto-reboot after download**; install the driver | none |
-| `[3] Backup` | Read the partition table in Loader → **Go Maskrom** → **load the v1.30.130 loader into RAM** → require `ReadLBA: Enable` → dump every partition except userdata → signature / 0xCC checks + SHA-256 list | none (RAM only) |
-| `[4] Build` | **Compute the layout from the LP metadata of the stock `super.img`** → build the LineageOS GSI + Pico GApps super image → re-verify | none (PC only) |
-| `[5] Flash` | Look up super in the partition table → split the image into **256 MB chunks** → write each with **Write by Address** | **super only** |
-| `[6] Wipe userdata` | `EraseLBA` over the userdata range read from the device (prevents boot loops) | userdata |
-| `[7] Restore stock` | Write the backed-up `super.img` (hash-checked) the same way, then wipe userdata | super, userdata |
+| RKDevTool v2.96 | backup / flashing | [RKDevTool_Release_v2.96_zh.zip](https://dl.radxa.com/tools/windows/RKDevTool_Release_v2.96_zh.zip) (Radxa) |
+| Rockchip driver v5.14 | lets the PC see the device | [DriverAssitant_v5.14.zip](https://dl.radxa.com/tools/windows/DriverAssitant_v5.14.zip) (Radxa) |
+| RK3399 loader v1.30.130 | for backup (loaded into RAM) | [rk3399_loader_v1.30.130.bin](https://github.com/radxa/rkbin/raw/69de99907a4b51e4012c704502d234ea3c0f0423/bin/rk33/rk3399_loader_v1.30.130.bin) (Radxa rkbin) |
+| LineageOS 18.1 GSI | the Android system | [lineage-18.1-20240121-UNOFFICIAL-arm64_bvS.img.xz](https://sourceforge.net/projects/andyyan-gsi/files/lineage-18.x/lineage-18.1-20240121-UNOFFICIAL-arm64_bvS.img.xz/download) (Andy Yan) |
+| OpenGApps 11.0 Pico | Play Store and Google apps | [open_gapps-arm64-11.0-pico-20220503.zip](https://sourceforge.net/projects/opengapps/files/arm64/20220503/open_gapps-arm64-11.0-pico-20220503.zip/download) |
+| lpmake / lpunpack | unpack / build super images | [lpunpack_and_lpmake_cmake 220922](https://github.com/thka2016/lpunpack_and_lpmake_cmake/releases/tag/220922) |
+| Cygwin (e2fsprogs, xz, lzip) | image editing | [cygwin.com](https://cygwin.com/) (installed inside the project folder by the builder) |
 
-Output: `work\backup\` (stock backup, `partitions.txt`, `SHA256SUMS.txt`), `builder\output\` (built image), `work\toolkit.log` (full log)
+## One-shot (tool)
 
-## Problems hit and how they are solved
+1. Get this repository: `Code` → `Download ZIP` → extract to a short ASCII path (e.g. `C:\toss`)
+2. **Run `Start.bat` → type `1` (full automatic run)**
+3. Then automatically: downloads → driver install → backup → build → flash → userdata wipe
+4. The only manual parts:
+   - Click `Install Driver` in the driver installer (first time only)
+   - Enter Loader mode twice (before backup, before flashing) — the steps are shown on screen
+   - Type the confirmations: `YES` (Google apps personal-use terms), `FLASH`, `ERASE`
+5. When done, unplug/replug power to boot
 
-Encountered while following the original guide ([SFF gallery guide](https://gall.dcinside.com/mgallery/board/view/?id=sff&no=1728606) + [builder](https://github.com/kyseong00/toss-front-lineageos-builder)) on a real device with stock firmware build 424.
+| Menu | What it does |
+|---|---|
+| `[2]` setup | download RKDevTool v2.96, driver, loader (SHA-256), English UI, disable auto-reboot after writing, install driver |
+| `[3]` backup | read partition table → Go Maskrom → load v1.30.130 loader into RAM → dump everything except userdata |
+| `[4]` build | compute the layout from the stock super → build the LineageOS super image |
+| `[5]` flash | write super in 256 MB chunks by address |
+| `[6]` wipe userdata | EraseLBA over the userdata range read from the device |
+| `[7]` restore stock | write the backed-up super back + wipe userdata |
 
-| # | Symptom | Cause | How the toolkit handles it |
-|---|---|---|---|
-| 1 | After allowing USB debugging, `adb shell`, `pull`, `reboot` all return `error: closed` | SUNMI stock firmware blocks ADB services | Does not rely on ADB; Loader mode via the button |
-| 2 | Builder fails: `stock vendor size mismatch. Expected 220258304, got 219131904` | Firmware **build 424** (2023-11) has a different super layout than 603/761 (separate system_ext/product, different vendor/odm sizes); the builder hard-coded sizes | **Reads the LP metadata of the stock super and computes vendor/odm/system sizes** (works for any build) |
-| 3 | `Export Image Fail` on boot/recovery/super during backup | The stock loader **only allows reads below 32 MB (LBA 0x10000)** (`ReadCapability` → `ReadLBA: Disable`) | **Go Maskrom → load Radxa's official `rk3399_loader_v1.30.130.bin` into RAM only** → `ReadLBA: Enable`. (Radxa's v1.27.126 loader still reported Disable) |
-| 4 | Reports of backups filled with `0xCC` instead of data | Default loader read issue | Every dump is **signature- and 0xCC-sampled** before it is kept; retried on failure |
-| 5 | After Go Maskrom: `No Devices Found`, Windows device **code 10** / `Device Descriptor Request Failed` | **RK3399 MaskROM fails to enumerate on AMD USB 3.x ports** | Detected; tells you to **move to a USB 2.0 port/hub and restart from Loader mode** |
-| 6 | Replugging the cable while in MaskROM never works | MaskROM only enumerates once, right after entering it | Tells you to cut power and start from Loader mode |
-| 7 | RKDevTool's default list has **rk3588 Loader / SPINOR** rows checked | Radxa's bundled `config.cfg` (for a different board) | Running it could write a foreign bootloader → **original kept aside, list regenerated every time** |
-| 8 | Selecting the 2 GB super image shows `内存不足` (out of memory); Run gives `Creating image object failed` | RKDevTool v2.96 is **32-bit** and cannot load a 2 GB file. (Trimming the empty tail and making the exe Large-Address-Aware both failed) | **Split the image into 256 MB chunks and write each to its exact LBA with Write by Address** (~18 s per chunk) |
-| 9 | Even a single-chunk list fails with `Creating image object failed` | A list with **no Loader row at all** cannot create the image object | Always put an **unchecked Loader row** first (unchecked, so it is never written) |
-| 10 | Device reboots after every write | `RESET_AFTER_DOWNLOAD=TRUE` in `config.ini` | `[2] Setup` sets it to `FALSE` (flash → wipe continue without re-entering Loader) |
-| 11 | `failed to erase sectors` when wiping userdata | Attempted after the device rebooted | Avoided by #10; otherwise you are told to re-enter Loader mode |
-| 12 | RKDevTool v3.37 rejects the 2 GB image: `Image is larger than partition size` | Tool bug | v2.96 is pinned |
-| 13 | Copying someone else's userdata address is risky | May differ per device | The wipe range is **always read from the connected device** and checked (last partition, no overlap with super) |
+`Start.bat 3` runs a single menu item. Backups go to `work\backup\`, the build to `builder\output\`, the log to `work\toolkit.log`. (The menu text is Korean.)
 
-How RKDevTool is driven (control IDs, `config.cfg` format, …): [docs/rkdevtool-notes.en.md](docs/rkdevtool-notes.en.md).
+---
+
+## The procedure that worked (manual)
+
+This is what the tool does, by hand. It succeeded in exactly this order.
+
+### 1. Driver
+
+1. Extract [DriverAssitant_v5.14.zip](https://dl.radxa.com/tools/windows/DriverAssitant_v5.14.zip)
+2. Run `DriverInstall.exe` → accept the admin prompt → **`Install Driver`**
+3. Check: `pnputil /enum-drivers` lists `rockusb.inf` (Fuzhou Rockchip, 5.14)
+
+### 2. RKDevTool v2.96
+
+1. Extract [RKDevTool_Release_v2.96_zh.zip](https://dl.radxa.com/tools/windows/RKDevTool_Release_v2.96_zh.zip) (use **v2.96**; v3.37 rejects the 2 GB image)
+2. Edit `config.ini` (UTF-16 LE) — save without changing the encoding
+   - `[Language]` `Selected=1` → `Selected=2` (English)
+   - `RESET_AFTER_DOWNLOAD=TRUE` → `FALSE` (no reboot after writing)
+3. The default list has **rk3588 Loader / SPINOR rows checked**. They are for another board: right-click → `Clear Items`, never Run them.
+
+### 3. Loader mode
+
+1. Turn the device off.
+2. Open the bottom cover and connect the micro-USB port to the PC.
+3. **Hold the reset button and press the power button.**
+4. Release when RKDevTool shows **`Found One LOADER Device`**.
+
+### 4. Backup
+
+1. `Download Image` tab → **`Dev Partition`** → the partition table appears on the right (same as [the table below](#partition-table-plf02wh-firmware-424))
+2. The stock loader only reads the first 32 MB (below LBA `0x10000`); beyond that `Export Image Fail`. So:
+3. `Advanced Function` tab → **`Go Maskrom`** → `Reset Device Success`, bottom shows `Found One MASKROM Device`
+4. `Boot:` `...` → [rk3399_loader_v1.30.130.bin](https://github.com/radxa/rkbin/blob/69de99907a4b51e4012c704502d234ea3c0f0423/bin/rk33/rk3399_loader_v1.30.130.bin) (official Radxa) → **`Download`** → `Download Boot Success`
+   - Goes to RAM only; nothing is written to eMMC.
+   - **Only one loader can be loaded into RAM.** If another loader (v1.27 etc.) was loaded first, v1.30 fails with `Download Boot Fail` → power off and start again from Loader mode.
+5. **`ReadCapability`** → check **`ReadLBA: Enable`**
+6. For each partition put the LBA in `Start` and the size in `Count` → **`ExportImage`** → rename `Output\ExportImage.img` to the partition name. Dump everything except userdata (plus EFI_part `0x0`/`0x2000`).
+7. Checked: boot/recovery `ANDROID!`, super `gDla` at `0x1000`, vbmeta `AVB0`, metadata/cache/backup ext4 signature
+
+### 5. Build
+
+The [original builder](https://github.com/kyseong00/toss-front-lineageos-builder) has the vendor/odm sizes of firmware 603/761 hard-coded, so on build 424 it stops with
+`stock vendor size mismatch. Expected 220258304 bytes, got 219131904 bytes`.
+Build 424's stock super holds `system, system_ext, vendor, product, odm`, with vendor `219131904` and odm `577536`.
+
+`builder/` in this repository reads the sizes from the LP metadata of the stock super. LineageOS GSI and OpenGApps are downloaded from the links in [Files used](#files-used) (`-DownloadInputs`).
+
+| | bytes |
+|---|---:|
+| group size | 2,143,289,344 |
+| vendor (stock + fstab patch) | 219,131,904 |
+| odm (stock) | 577,536 |
+| **system (LineageOS GSI + GApps)** | **1,923,579,904** (= group − vendor − odm) |
+
+```powershell
+.\builder\Build-PLF02WH.ps1 -StockSuper .\work\backup\super.img -DownloadInputs -AcceptOpenGAppsPersonalUse
+```
+
+### 6. Flash super
+
+RKDevTool v2.96 is 32-bit: choosing the 2 GB super image shows **`内存不足`** (out of memory) and Run stops with **`Creating image object failed`**.
+→ The image was split into **eight 256 MB chunks** and each was written to its address.
+
+1. Enter Loader mode (step 3)
+2. List: row 1 `Loader` (**unchecked**, path = loader file) + row 2 one chunk (checked, Address from the table)
+   - With no Loader row at all you get `Creating image object failed`. It is unchecked, so it is never written.
+3. **Check `Write by Address`** → `Run` → `Download image OK` (18 s per chunk)
+4. Repeat for all 8 chunks
+
+| Chunk | File offset | Address (LBA) |
+|---:|---:|---|
+| 0 | 0 | `0x001E5000` |
+| 1 | 256MB | `0x00265000` |
+| 2 | 512MB | `0x002E5000` |
+| 3 | 768MB | `0x00365000` |
+| 4 | 1024MB | `0x003E5000` |
+| 5 | 1280MB | `0x00465000` |
+| 6 | 1536MB | `0x004E5000` |
+| 7 | 1792MB | `0x00565000` |
+
+Address = super start `0x1E5000` + chunk × `0x80000` (256 MB). Writing in stock Loader mode has no 32 MB limit.
+
+### 7. Wipe userdata
+
+With `RESET_AFTER_DOWNLOAD=FALSE` the device stays in Loader mode after flashing, so continue right away.
+
+1. `Advanced Function` → `Start` = `0x005E5000`, `Count` = `0x0173AFC0` (userdata from Dev Partition)
+2. **`EraseLBA`** → `Erasing sectors success`
+
+### 8. Boot
+
+Unplug/replug USB-C power: Toss logo → **LineageOS boot animation** → setup wizard. The first boot takes a few minutes.
+
+---
+
+## Differences from the original guide
+
+| Original guide | What actually worked |
+|---|---|
+| Back up super with ExportImage in stock Loader mode | Stock loader reads only 32 MB → **MaskROM + v1.30.130 loader in RAM**, then back up |
+| Builder with fixed 603/761 sizes | Build 424 differs and fails → **sizes computed from the stock super** |
+| Run the 2 GB super image at once | Out of memory in v2.96 → **8 × 256 MB chunks, Write by Address** |
+| Flash → reboot → re-enter Loader → EraseLBA | `RESET_AFTER_DOWNLOAD=FALSE` → **EraseLBA right away** |
+| Check the device over ADB | Stock firmware answers every ADB command with `error: closed` → no ADB needed |
+
+RKDevTool details (control IDs, `config.cfg` format): [docs/rkdevtool-notes.en.md](docs/rkdevtool-notes.en.md)
 
 ## Partition table (PLF02WH, firmware 424)
-
-`[3] Backup` saves your own table to `work\backup\partitions.txt`. The values below are for reference only; the toolkit always uses the values read from the device.
 
 | Name | Start (LBA) | Sectors | Size |
 |---|---:|---:|---:|
@@ -98,60 +178,23 @@ How RKDevTool is driven (control IDs, `config.cfg` format, …): [docs/rkdevtool
 | **super** | `0x001E5000` | `0x00400000` | 2 GiB |
 | userdata | `0x005E5000` | `0x0173AFC0` | ~11.6 GiB |
 
-Stock super (build 424): `system 1194MB, system_ext 344MB, vendor 209MB, product 170MB, odm 0.6MB`
-Built super: `system 1834MB (LineageOS GSI + GApps), vendor 209MB (fstab patched), odm 0.6MB`
-
 ## After booting
 
-- The first boot takes a few minutes. Setup may **sit on the time-zone screen** for a while; it moves on.
-- Unlike stock, ADB is not blocked on LineageOS (enable USB debugging in developer options).
-- **Play Store "device is not Play Protect certified"**: register the device's GSF ID at [google.com/android/uncertified](https://www.google.com/android/uncertified). It can take a while to apply.
-- Apps that check Play Integrity (Toss, some banking apps) may not work.
-- Security patches stop at the LineageOS GSI's 2024-01 level and userdata encryption is off for GSI compatibility. Kiosk / dashboard / home-display use is recommended.
+- The time-zone screen in setup can take a while; it moves on.
+- Play Store "not Play Protect certified": register the GSF ID at [google.com/android/uncertified](https://www.google.com/android/uncertified).
+- ADB is not blocked on LineageOS (Developer options → USB debugging).
+- Security patch level 2024-01; userdata encryption is off for GSI compatibility.
 
-## Android 12 or newer?
+## Back to stock
 
-super is 2 GB, leaving ~1.8 GB for system. LineageOS 19–21 + GApps barely fit, and vendor/kernel are Android 11. This toolkit only covers the verified 18.1. With a stock backup you can always go back with `[7] Restore stock`.
-
-## Troubleshooting
-
-- **Stuck on the boot animation for 10+ min**: do not flash other partitions; use `[7] Restore stock`.
-- **Cannot enter Loader mode**: data cable? held the button 5–10 s? OTA-updated devices: see the warning above.
-- **Error during backup/flash**: just run the same menu again. Backup skips partitions it already has; flash rewrites from the start.
-- Everything is logged to `work\toolkit.log`. Attach it to issues (check for personal data first).
-
-## Verification status
-
-- Real device: Toss Front 1.5 gen PLF02WH, stock firmware **build 424** → LineageOS 18.1 boots (2026-12-10).
-  The steps that solved problems 1–13 on that device are what this toolkit automates.
-- The toolkit itself: PC-side parts (downloads/hashes, RKDevTool setup and list generation, LP metadata parsing, builder auto-layout, chunk split/reassembly hash) were run and verified. The device-side automation (backup/flash/wipe) is new in this first public version; please report issues.
-- Builds 603/761 were reported working by the original builder's author. The auto-layout calculation reproduces that builder's hard-coded values for them (vendor 220258304, odm 585728 → system 1922445312).
-
-## Layout
-
-```text
-Start.bat                menu launcher
-scripts/
-  Main.ps1               menu / full run
-  Common.ps1             paths, downloads + hashes, RKDevTool automation, partition table
-  Setup.ps1              [2] setup
-  Backup.ps1             [3] backup
-  Build.ps1              [4] build → calls builder/
-  Flash.ps1              [5] flash (chunked writes)
-  Erase.ps1              [6] wipe userdata
-  Restore.ps1            [7] restore stock
-builder/                 based on kyseong00/toss-front-lineageos-builder (MIT), auto-layout added
-docs/                    RKDevTool v2.96 automation notes
-work/                    (created at run time, git-ignored) tools, backups, logs
-```
+Write the backed-up `super.img` the same way as step 6 (256 MB chunks, Write by Address) and wipe userdata. In the tool: `[7] restore stock`.
 
 ## Credits
 
-- Original guide and builder: [SFF gallery guide](https://gall.dcinside.com/mgallery/board/view/?id=sff&no=1728606), [kyseong00/toss-front-lineageos-builder](https://github.com/kyseong00/toss-front-lineageos-builder) (MIT)
-- MaskROM / loader backup method: [SUNMI gallery series](https://gall.dcinside.com/mgallery/board/view/?id=sunmitechnology&no=24), [StudentsView/toss-front-plf02wh-lineageos-guide](https://github.com/StudentsView/toss-front-plf02wh-lineageos-guide)
-- Loader: [radxa/rkbin](https://github.com/radxa/rkbin) · LineageOS GSI: [Andy Yan](https://sourceforge.net/projects/andyyan-gsi/) · [OpenGApps](https://opengapps.org/)
+- [SFF minor gallery guide](https://gall.dcinside.com/mgallery/board/view/?id=sff&no=1728606), [kyseong00/toss-front-lineageos-builder](https://github.com/kyseong00/toss-front-lineageos-builder) (MIT)
+- [SUNMI minor gallery series](https://gall.dcinside.com/mgallery/board/view/?id=sunmitechnology&no=24), [StudentsView/toss-front-plf02wh-lineageos-guide](https://github.com/StudentsView/toss-front-plf02wh-lineageos-guide)
+- [radxa/rkbin](https://github.com/radxa/rkbin) · [Andy Yan GSI](https://sourceforge.net/projects/andyyan-gsi/) · [OpenGApps](https://opengapps.org/)
 
 ## License
 
-Scripts and docs in this repository are [MIT](LICENSE). `builder/` keeps the original builder's MIT license ([builder/LICENSE](builder/LICENSE)).
-Downloaded tools, images, Google apps, stock firmware and generated images are under their own terms ([THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)).
+Scripts and docs are [MIT](LICENSE). `builder/` keeps the original builder's MIT ([builder/LICENSE](builder/LICENSE)). Downloaded tools, images and Google apps are under their own terms ([THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)).

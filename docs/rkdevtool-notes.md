@@ -1,6 +1,6 @@
 # RKDevTool v2.96 자동화 메모
 
-**한국어** | [English](rkdevtool-notes.en.md)
+🇰🇷 **한국어** | 🇺🇸 [English](rkdevtool-notes.en.md)
 
 이 도구는 RKDevTool v2.96 창을 Win32 메시지로 조작합니다. 마우스 좌표를 쓰지 않으므로 창 위치·DPI와 무관합니다.
 다른 버전(특히 v3.x)은 컨트롤 ID와 동작이 다릅니다.
