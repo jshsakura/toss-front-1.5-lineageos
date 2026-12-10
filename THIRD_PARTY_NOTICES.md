@@ -3,6 +3,8 @@
 이 저장소에는 제3자 바이너리가 없습니다. 실행할 때 아래 원본 배포처에서 받아 고정 SHA-256으로 검증합니다.
 각 파일에는 원 배포처의 라이선스와 이용 조건이 적용되며, 이 저장소의 MIT 라이선스가 적용되지 않습니다.
 
+*English: This repository ships no third-party binaries. They are downloaded at run time from the sources below and verified against pinned SHA-256 hashes. Each file is under its own upstream license; the MIT license of this repository does not apply to them. OpenGApps packages are for personal use only and must not be mirrored — never publish a generated image that contains Google apps. Stock firmware and device backups must come from your own device and must not be shared.*
+
 | 파일 | 배포처 | SHA-256 |
 |---|---|---|
 | `RKDevTool_Release_v2.96_zh.zip` | [Radxa](https://dl.radxa.com/tools/windows/) | `9778640D5F7C5AA98C1CF6413A380A74E61186C5B512BDB4FE3AC07CD8A368FB` |
